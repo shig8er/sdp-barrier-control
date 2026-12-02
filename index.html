@@ -4,20 +4,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
-  <meta name="description" content="AIoT Parking: sign in to open and close the Khalifa University senior design project barrier, see the demand forecast and prices, or rehearse it all in a labelled simulation.">
+  <meta name="description" content="AIoT Parking, a Khalifa University senior design project: book a demo parking space, see forecast prices and open a real MQTT-controlled barrier from your phone.">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' wss://r19061f1.ala.asia-southeast1.emqxsl.com:8084; object-src 'none'; base-uri 'self'; form-action 'none'">
-  <title>AIoT Parking · Gate 01</title>
+  <title>AIoT Parking</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=b65a5b26c2d7">
-  <script type="module" src="./app.js?v=1510cfe4a0a5"></script>
+  <link rel="stylesheet" href="./styles.css?v=a58ffd816764">
+  <script type="module" src="./app.js?v=496c96c704a6"></script>
 </head>
-<body data-mode="live" data-pane="controls">
+<body data-mode="live" data-pane="parking" data-view="visitor">
   <svg class="sprite" aria-hidden="true" focusable="false">
     <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 20V4m-7 7 7-7 7 7"/></symbol>
     <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v16m-7-7 7 7 7-7"/></symbol>
     <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-controls" viewBox="0 0 24 24"><path d="M4 20V6m0 3h16M4 9l2-3m4 3 2-3m4 3 2-3"/><circle cx="4" cy="20" r="1"/></symbol>
+    <symbol id="i-parking" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/></symbol>
     <symbol id="i-demand" viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V8"/></symbol>
     <symbol id="i-activity" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
     <symbol id="i-assistant" viewBox="0 0 24 24"><path d="M5 5h14v10H10l-5 4V5Z"/><path d="M9 9h6m-6 3h3"/></symbol>
@@ -25,85 +26,222 @@
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9.5v.5"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 4-2.5m4.5-.4A10 10 0 0 1 19 13M2 9.5a15 15 0 0 1 4-2.7m4.6-1.5A15 15 0 0 1 22 9.5"/><path d="M12 20h.01"/></symbol>
+    <symbol id="i-admin" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/></symbol>
   </svg>
 
-  <a class="skip-link" href="#controls">Skip to barrier controls</a>
+  <a class="skip-link" href="#parking">Skip to parking</a>
 
   <header class="top">
-    <a class="brand" href="#controls" data-pane="controls" aria-label="AIoT Parking, barrier controls">AIoT Parking</a>
+    <a class="brand" href="#parking" data-pane="parking" aria-label="AIoT Parking, find a space">AIoT Parking</a>
     <nav class="tabs" aria-label="Sections">
-      <a href="#controls" data-pane="controls" aria-current="page"><svg aria-hidden="true"><use href="#i-controls"/></svg><span>Controls</span></a>
-      <a href="#demand" data-pane="demand"><svg aria-hidden="true"><use href="#i-demand"/></svg><span>Demand</span></a>
-      <a href="#activity" data-pane="activity"><svg aria-hidden="true"><use href="#i-activity"/></svg><span>Activity</span></a>
-      <a href="#assistant" data-pane="assistant"><svg aria-hidden="true"><use href="#i-assistant"/></svg><span>Assistant</span></a>
-      <a href="#connection" data-pane="connection"><svg aria-hidden="true"><use href="#i-connection"/></svg><span>Connection</span></a>
+      <a href="#parking" data-pane="parking" data-view="visitor" aria-current="page"><svg aria-hidden="true"><use href="#i-parking"/></svg><span>Park</span></a>
+      <a href="#demand" data-pane="demand" data-view="visitor"><svg aria-hidden="true"><use href="#i-demand"/></svg><span>Prices</span></a>
+      <a href="#assistant" data-pane="assistant" data-view="visitor"><svg aria-hidden="true"><use href="#i-assistant"/></svg><span>Ask</span></a>
+      <a href="#controls" data-pane="controls" data-view="admin"><svg aria-hidden="true"><use href="#i-controls"/></svg><span>Gate</span></a>
+      <a href="#activity" data-pane="activity" data-view="admin"><svg aria-hidden="true"><use href="#i-activity"/></svg><span>Activity</span></a>
+      <a href="#connection" data-pane="connection" data-view="admin"><svg aria-hidden="true"><use href="#i-connection"/></svg><span>Connection</span></a>
     </nav>
-    <div class="mode" role="group" aria-label="Data source">
+    <div class="mode" role="group" aria-label="Gate connection mode">
       <button type="button" id="mode-live" aria-pressed="true">Live</button>
       <button type="button" id="mode-simulation" aria-pressed="false">Simulation</button>
     </div>
+    <a class="view-switch" id="view-switch" href="#controls"><svg aria-hidden="true"><use href="#i-admin"/></svg><span id="view-switch-text">Admin</span></a>
   </header>
 
   <p class="modebar" id="mode-label">Live: not connected</p>
 
   <main>
-    <p class="notice" id="offline-notice" role="status" hidden><svg aria-hidden="true"><use href="#i-offline"/></svg><span>This browser is offline. Live commands are paused until the internet connection returns.</span></p>
+    <p class="notice" id="offline-notice" role="status" hidden><svg aria-hidden="true"><use href="#i-offline"/></svg><span>You are offline. Live commands are paused.</span></p>
+    <p class="notice access-notice" id="access-notice" role="status" hidden><span id="access-text">Gate access ready. Book a space, then use Open and Close on your pass.</span></p>
 
     <div class="col col-main">
+      <section class="block parking pane-parking" id="parking" aria-labelledby="parking-heading">
+        <header class="block-head"><h1 class="parking-title" id="parking-heading">Find a space</h1><span class="scope" id="parking-scope">Demo lot</span></header>
+        <p class="data-banner parking-banner demo-banner" id="parking-banner"></p>
+        <div class="parking-summary">
+          <p class="parking-headline" id="parking-headline" aria-live="polite"></p>
+          <dl class="parking-totals" id="parking-totals">
+            <div data-state="available"><dt>Free</dt><dd id="parking-total-available">0</dd></div>
+            <div data-state="occupied"><dt>Taken</dt><dd id="parking-total-occupied">0</dd></div>
+            <div data-state="reserved"><dt>Booked</dt><dd id="parking-total-reserved">0</dd></div>
+            <div data-state="unavailable"><dt>Closed</dt><dd id="parking-total-unavailable">0</dd></div>
+          </dl>
+        </div>
+        <p class="parking-hold" id="parking-hold" hidden><span id="parking-hold-label"></span><button type="button" class="text-button" id="parking-hold-open">Show pass</button><button type="button" class="text-button" id="parking-held-release">Cancel</button></p>
+        <div class="floor-tabs" role="group" aria-label="Show floor">
+          <button type="button" class="floor-tab" data-floor="all" aria-pressed="true">All</button>
+          <button type="button" class="floor-tab" data-floor="F1" aria-pressed="false">F1</button>
+          <button type="button" class="floor-tab" data-floor="F2" aria-pressed="false">F2</button>
+          <button type="button" class="floor-tab" data-floor="F3" aria-pressed="false">F3</button>
+          <button type="button" class="floor-tab" data-floor="F4" aria-pressed="false">F4</button>
+          <button type="button" class="floor-tab" data-floor="F5" aria-pressed="false">F5</button>
+          <button type="button" class="floor-tab" data-floor="F6" aria-pressed="false">F6</button>
+        </div>
+        <div class="parking-workspace">
+          <div class="parking-map">
+            <ul class="parking-legend" aria-label="Space states">
+              <li data-state="available"><span class="space-swatch" aria-hidden="true"></span>Free</li>
+              <li data-state="occupied"><span class="space-swatch" aria-hidden="true"></span>Taken</li>
+              <li data-state="reserved"><span class="space-swatch" aria-hidden="true"></span>Booked</li>
+              <li data-state="unavailable"><span class="space-swatch" aria-hidden="true"></span>Closed</li>
+            </ul>
+            <p class="sr-only" id="parking-keys">Arrow keys move between spaces.</p>
+            <div class="parking-lot parking-lots" id="parking-lot"></div>
+          </div>
+          <aside class="parking-inspector" aria-label="Your booking">
+            <div class="parking-detail" id="parking-detail" aria-live="polite">
+              <h3 id="parking-detail-title">Pick a free space</h3>
+              <p id="parking-detail-body"></p>
+
+              <div class="booking" id="booking" hidden>
+                <div class="hours" role="group" aria-label="How long">
+                  <button type="button" class="hour-choice" data-hours="1" aria-pressed="true">1 h</button>
+                  <button type="button" class="hour-choice" data-hours="2" aria-pressed="false">2 h</button>
+                  <button type="button" class="hour-choice" data-hours="3" aria-pressed="false">3 h</button>
+                </div>
+                <p class="quote"><strong id="quote-price">–</strong> <span id="quote-tier"></span></p>
+                <p class="quote-tip" id="quote-tip" hidden></p>
+              </div>
+
+              <div class="checkout" id="checkout" hidden>
+                <p class="checkout-line" id="checkout-line"></p>
+                <p class="fine">Demo payment. No card needed. Nothing is charged.</p>
+                <button type="button" class="primary" id="pay">Pay (demo)</button>
+              </div>
+
+              <div class="pass" id="pass" hidden>
+                <p class="pass-line"><strong id="pass-space"></strong> <span id="pass-until"></span></p>
+                <p class="pass-code">Pass <span class="mono" id="pass-code"></span></p>
+                <div class="pass-gate" role="group" aria-label="Gate"><button type="button" class="primary" id="pass-open">Open</button><button type="button" class="primary" id="pass-close">Close</button></div>
+                <p class="entry-status" id="entry-status" role="status" hidden></p>
+                <p class="fine" id="arrive-note"></p>
+              </div>
+
+              <div class="parking-actions">
+                <button type="button" class="primary" id="parking-reserve" hidden>Book</button>
+                <button type="button" class="text-button" id="checkout-back" hidden>Back</button>
+                <button type="button" class="secondary" id="parking-release" hidden>Cancel booking</button>
+                <button type="button" class="text-button" id="parking-dismiss" hidden>Close</button>
+              </div>
+            </div>
+            <details class="parking-scenario" id="parking-scenario">
+              <summary id="parking-scenario-summary">Demo time: Morning · 07:45</summary>
+              <div class="parking-bar">
+              <div class="parking-presets" role="group" aria-label="Time of day">
+                <button type="button" class="parking-preset" data-preset="morning" aria-pressed="true">Morning</button>
+                <button type="button" class="parking-preset" data-preset="midday" aria-pressed="false">Midday</button>
+                <button type="button" class="parking-preset" data-preset="evening" aria-pressed="false">Evening</button>
+              </div>
+              <div class="parking-time">
+                <p class="parking-clock"><span class="parking-clock-label">Demo time</span> <strong id="parking-clock">07:45</strong> <span class="parking-step" id="parking-step-text"></span></p>
+                <button type="button" class="secondary" id="parking-advance">+15 min</button>
+                <button type="button" class="text-button" id="parking-reset">Reset</button>
+              </div>
+              </div>
+            </details>
+          </aside>
+        </div>
+      </section>
+
       <section class="gate pane-controls" id="controls" aria-labelledby="gate-heading">
         <h1 id="gate-heading">Gate 01</h1>
         <p class="status" id="device-chip" data-state="unknown"><span class="status-dot" aria-hidden="true"></span><span id="device-chip-text">Not connected</span></p>
-        <p class="gate-sub">ESP32 controller, 433 MHz transmitter</p>
         <div class="plates" role="group" aria-label="Barrier commands">
           <button type="button" class="plate plate-open" id="open" disabled>
             <svg aria-hidden="true"><use href="#i-up"/></svg>
-            <span class="plate-name">Open barrier</span>
-            <span class="plate-note" id="open-note">Sends OPEN to the ESP32</span>
+            <span class="plate-name">Open</span>
+            <span class="plate-note" id="open-note">Sends OPEN</span>
           </button>
           <button type="button" class="plate plate-close" id="close" disabled>
             <svg aria-hidden="true"><use href="#i-down"/></svg>
-            <span class="plate-name">Close barrier</span>
-            <span class="plate-note" id="close-note">Sends CLOSE to the ESP32</span>
+            <span class="plate-name">Close</span>
+            <span class="plate-note" id="close-note">Sends CLOSE</span>
           </button>
         </div>
-        <p class="guidance" id="guidance" role="status">Sign in to enable the controls.</p>
+        <p class="guidance" id="guidance" role="status">Sign in to use the gate.</p>
         <p class="gate-note" id="gate-note" role="alert" hidden></p>
-        <a class="shortcut" id="shortcut-connect" href="#connection" data-pane="connection">Sign in to connect<svg aria-hidden="true"><use href="#i-next"/></svg></a>
+        <a class="shortcut" id="shortcut-connect" href="#connection" data-pane="connection">Sign in<svg aria-hidden="true"><use href="#i-next"/></svg></a>
         <button type="button" class="shortcut" id="shortcut-simulate" hidden>Start simulation<svg aria-hidden="true"><use href="#i-next"/></svg></button>
-        <p class="position"><svg aria-hidden="true"><use href="#i-info"/></svg><span><strong>Barrier position is not measured.</strong> No sensor is fitted. A receipt proves the radio signal was sent, never that the barrier moved.</span></p>
+        <p class="position"><svg aria-hidden="true"><use href="#i-info"/></svg><span><strong>Barrier position isn’t measured.</strong> A receipt means the radio signal was sent.</span></p>
       </section>
 
+
       <section class="block run pane-controls" id="run" aria-labelledby="run-heading">
-        <header class="block-head"><h2 id="run-heading">Command run</h2><span class="run-status" id="run-status">No command yet</span></header>
+        <header class="block-head"><h2 id="run-heading">Last command</h2><span class="run-status" id="run-status">None yet</span></header>
         <ol class="steps" id="segments">
           <li data-stage="website"><span class="step-dot" aria-hidden="true"></span><strong>Website</strong><small>No command yet</small></li>
-          <li data-stage="broker"><span class="step-dot" aria-hidden="true"></span><strong>MQTT broker</strong><small>Not yet reported</small></li>
-          <li data-stage="device"><span class="step-dot" aria-hidden="true"></span><strong>ESP32</strong><small>Not yet reported</small></li>
-          <li data-stage="rf"><span class="step-dot" aria-hidden="true"></span><strong>RF transmission</strong><small>Not yet reported</small></li>
+          <li data-stage="broker"><span class="step-dot" aria-hidden="true"></span><strong>MQTT broker</strong><small>–</small></li>
+          <li data-stage="device"><span class="step-dot" aria-hidden="true"></span><strong>ESP32</strong><small>–</small></li>
+          <li data-stage="rf"><span class="step-dot" aria-hidden="true"></span><strong>RF signal</strong><small>–</small></li>
         </ol>
-        <p class="run-detail" id="run-detail">Send a command to follow it from this page to the radio.</p>
+        <p class="run-detail" id="run-detail">Send a command to follow it to the radio.</p>
+      </section>
+
+      <section class="block visitor-qr pane-controls" id="visitor-qr" aria-labelledby="qr-heading">
+        <header class="block-head"><h2 id="qr-heading">Visitor QR</h2></header>
+        <p class="lead" id="qr-lead">Visitors scan this, book a space, then open and close the gate from their phone.</p>
+        <form id="qr-form" novalidate>
+          <div class="qr-fields">
+            <div><label for="qr-username">Visitor username</label><input id="qr-username" autocomplete="off" autocapitalize="none" spellcheck="false"></div>
+            <div><label for="qr-password">Visitor password</label><input id="qr-password" type="password" autocomplete="off"></div>
+          </div>
+          <p class="form-error" id="qr-error" role="alert" hidden></p>
+          <button class="secondary" id="qr-show" type="submit">Show QR</button>
+        </form>
+        <div class="qr-out" id="qr-out" hidden>
+          <div class="qr-code" id="qr-code" role="img" aria-label="QR code for the visitor link"></div>
+          <p class="fine">Anyone who scans this can open the gate. Delete the visitor login in EMQX after the demo.</p>
+          <div class="row"><button class="secondary" id="qr-copy" type="button">Copy link</button><button class="text-button" id="qr-hide" type="button">Hide QR</button></div>
+          <p class="hint" id="qr-note" role="status"></p>
+        </div>
+        <p class="hint" id="qr-practice" hidden>Simulation: book on the Park page in this browser. Open and Close appear on the pass.</p>
       </section>
 
       <section class="block demand pane-demand" id="demand" aria-labelledby="demand-heading">
-        <header class="block-head"><h2 id="demand-heading">Demand and pricing</h2><span class="scope" id="demand-scope">Loading forecast</span></header>
+        <header class="block-head"><h2 id="demand-heading">Prices</h2><span class="scope" id="demand-scope">Loading</span></header>
         <p class="data-banner" id="demand-banner" hidden></p>
         <div id="demand-body" hidden>
           <div class="price-now" aria-live="polite">
-            <p class="price-figure"><span id="price-value">0</span><span class="price-unit">AED</span></p>
+            <p class="price-figure"><span id="price-value">0</span><span class="price-unit">AED/h</span></p>
             <p class="price-text"><strong id="price-tier">Off-peak</strong><span id="price-detail"></span></p>
           </div>
           <figure class="chart">
             <svg id="demand-chart" role="img" aria-label="Forecast entries for the next 24 hours" preserveAspectRatio="none"></svg>
             <div class="chart-axis" id="demand-axis" aria-hidden="true"></div>
-            <figcaption id="chart-caption">Next 24 hours. Solid bars are peak hours; outlined bars are off-peak. The dashed line is the peak threshold.</figcaption>
+            <figcaption id="chart-caption">Next 24 hours. Dark bars are peak.</figcaption>
           </figure>
-          <h3 id="accuracy-heading">How accurate is it?</h3>
-          <table class="accuracy" aria-labelledby="accuracy-heading">
-            <thead><tr><th scope="col">Method</th><th scope="col">Typical error (entries per hour)</th></tr></thead>
-            <tbody id="accuracy-rows"></tbody>
-          </table>
-          <p class="fine" id="accuracy-note"></p>
-          <ul class="fine-list" id="demand-notes"></ul>
+          <details class="details more" id="demand-more">
+            <summary>How the forecast works</summary>
+            <div class="what-if" id="what-if" hidden>
+              <h3 id="what-if-heading">Try a different peak point</h3>
+              <label class="what-if-label" for="theta-input">Peak starts at <output id="theta-value" for="theta-input">60%</output> of capacity</label>
+              <input type="range" id="theta-input" min="40" max="80" step="5" value="60" aria-describedby="what-if-result">
+              <p class="what-if-result" id="what-if-result" aria-live="polite"></p>
+              <p class="fine" id="what-if-note">Try-out only. Real prices don’t change.</p>
+            </div>
+            <h3 id="accuracy-heading">Accuracy</h3>
+            <table class="accuracy" aria-labelledby="accuracy-heading">
+              <thead><tr><th scope="col">Method</th><th scope="col">Average error (entries/h)</th></tr></thead>
+              <tbody id="accuracy-rows"></tbody>
+            </table>
+            <figure class="chart backtest" id="backtest" hidden>
+              <h3 id="backtest-heading">Forecast vs. what happened</h3>
+              <p class="fine" id="backtest-unit">Entries per hour</p>
+              <div id="backtest-plot">
+                <svg id="backtest-chart" role="img" aria-labelledby="backtest-heading" aria-describedby="backtest-axes-text" viewBox="0 0 240 100" preserveAspectRatio="none">
+                  <g id="backtest-grid" aria-hidden="true"></g>
+                  <polyline class="line-actual" id="backtest-actual" points=""/>
+                  <polyline class="line-predicted" id="backtest-predicted" points=""/>
+                </svg>
+                <div id="backtest-yticks" aria-hidden="true"></div>
+              </div>
+              <div id="backtest-days" aria-hidden="true"></div>
+              <p class="fine" id="backtest-axes-text"></p>
+              <figcaption id="backtest-caption"></figcaption>
+            </figure>
+            <p class="fine" id="accuracy-note"></p>
+            <ul class="fine-list" id="demand-notes"></ul>
+          </details>
         </div>
         <p class="form-error" id="demand-error" role="alert" hidden></p>
       </section>
@@ -115,28 +253,28 @@
 
         <dl class="facts">
           <div><dt>Broker</dt><dd id="fact-broker">Not connected</dd></div>
-          <div><dt>ESP32 device</dt><dd id="fact-device">Unknown</dd></div>
-          <div><dt>Heartbeat</dt><dd id="fact-heartbeat">None received</dd></div>
+          <div><dt>ESP32</dt><dd id="fact-device">Unknown</dd></div>
+          <div><dt>Heartbeat</dt><dd id="fact-heartbeat">None yet</dd></div>
           <div><dt>Last RF receipt</dt><dd id="fact-receipt">None yet</dd></div>
           <div><dt>Barrier position</dt><dd>Not measured</dd></div>
         </dl>
         <div class="meter" id="heartbeat-meter" role="img" aria-label="No heartbeat received"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-        <p class="meter-note">Heartbeat age: each block is five seconds. Controls lock when all nine are spent.</p>
+        <p class="meter-note">Each block is 5 s. Controls lock at 45 s.</p>
         <div class="check">
-          <button class="secondary" id="check-device" type="button" disabled>Check ESP32 now</button>
+          <button class="secondary" id="check-device" type="button" disabled>Check ESP32</button>
           <p class="hint" id="check-note" role="status"></p>
         </div>
 
         <div id="live-panel">
           <form id="connect-form" novalidate>
-            <p class="lead">Sign in with the EMQX MQTT account.</p>
-            <label for="username">MQTT username</label>
+            <p class="lead">Admin sign-in (EMQX account)</p>
+            <label for="username">Username</label>
             <input id="username" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required>
-            <label for="password">MQTT password</label>
+            <label for="password">Password</label>
             <input id="password" name="password" type="password" autocomplete="current-password" required>
             <p class="form-error" id="connection-error" role="alert" hidden></p>
-            <button class="primary" id="connect-button" type="submit"><span id="connect-label">Connect securely</span><svg aria-hidden="true"><use href="#i-next"/></svg></button>
-            <p class="hint">The password is used for this session and never saved.</p>
+            <button class="primary" id="connect-button" type="submit"><span id="connect-label">Connect</span><svg aria-hidden="true"><use href="#i-next"/></svg></button>
+            <p class="hint">Your password is never saved.</p>
           </form>
           <div class="signed-in" id="connected-panel" hidden>
             <p id="signed-in-as"></p>
@@ -145,70 +283,72 @@
         </div>
 
         <div id="simulation-panel" hidden>
-          <p class="lead">A simulated broker and ESP32 run inside this tab. Nothing is sent to the real broker or the radio.</p>
+          <p class="lead">A pretend broker and ESP32 in this tab. Nothing reaches the real gate.</p>
           <div class="row">
             <button class="primary" id="simulation-start" type="button"><span>Start simulation</span><svg aria-hidden="true"><use href="#i-next"/></svg></button>
-            <button class="secondary" id="simulation-stop" type="button" hidden>Stop simulation</button>
+            <button class="secondary" id="simulation-stop" type="button" hidden>Stop</button>
           </div>
           <fieldset class="scenarios">
-            <legend>How the simulated ESP32 replies</legend>
+            <legend>ESP32 reply</legend>
             <div id="scenario-list"></div>
             <p class="hint" id="scenario-detail"></p>
           </fieldset>
           <div class="faults" role="group" aria-label="Simulated faults">
             <button class="secondary" id="simulation-power" type="button">Power off ESP32</button>
             <button class="secondary" id="simulation-silence" type="button">Silence heartbeat</button>
-            <button class="secondary" id="simulation-drop" type="button">Drop broker link</button>
+            <button class="secondary" id="simulation-drop" type="button">Drop broker</button>
           </div>
-          <button class="text-button" id="simulation-reset" type="button">Reset simulation and clear its history</button>
+          <button class="text-button" id="simulation-reset" type="button">Reset simulation</button>
         </div>
 
         <details class="details" id="connection-details">
-          <summary>Connection details</summary>
+          <summary>Details</summary>
           <dl><dt>Broker</dt><dd id="detail-broker">Loading</dd><dt>Command topic</dt><dd id="detail-command"></dd><dt>Status topic</dt><dd id="detail-status"></dd></dl>
         </details>
       </section>
 
       <section class="block assistant pane-assistant" id="assistant" aria-labelledby="assistant-heading">
-        <header class="block-head"><h2 id="assistant-heading">Assistant</h2><span class="scope" id="assistant-source">Built-in summary</span></header>
-        <p class="lead">Explains the status and history shown on this page. It cannot send commands or tell you where the barrier is.</p>
+        <header class="block-head"><h2 id="assistant-heading">Ask</h2><span class="scope" id="assistant-source">Demo helper</span></header>
+        <div class="chat-welcome" id="chat-welcome"><p>Ask about free spaces, floors, prices or the gate.</p></div>
         <div class="suggestions" role="group" aria-label="Suggested questions">
-          <button type="button" class="suggestion">What is the current status?</button>
-          <button type="button" class="suggestion">Summarize recent commands</button>
-          <button type="button" class="suggestion">Why can’t I send a command?</button>
+          <button type="button" class="suggestion" id="chat-availability">How many spaces are free?</button>
+          <button type="button" class="suggestion" id="chat-floor">Which floor has the most free spaces?</button>
+          <button type="button" class="suggestion" id="chat-peak">When are peak hours?</button>
+          <button type="button" class="suggestion" id="chat-status">What is the gate status?</button>
         </div>
-        <form id="assistant-form" novalidate>
-          <label for="question">Ask about status or activity</label>
+        <ol class="thread chat-messages" id="assistant-thread" role="log" aria-live="polite" aria-relevant="additions text" aria-label="Chat conversation" tabindex="0"></ol>
+        <form class="chat-composer" id="assistant-form" novalidate>
+          <label for="question">Your question</label>
           <div class="ask">
-            <input id="question" name="question" maxlength="300" autocomplete="off" enterkeyhint="send">
-            <button class="primary" id="ask-button" type="submit">Ask</button>
+            <input id="question" name="question" maxlength="300" autocomplete="off" enterkeyhint="send" placeholder="Ask a question…" aria-describedby="chat-note">
+            <button class="primary" id="ask-button" type="submit">Send</button>
           </div>
           <p class="form-error" id="assistant-error" role="alert" hidden></p>
         </form>
-        <ol class="thread" id="assistant-thread" aria-live="polite" aria-label="Answers"></ol>
+        <div class="chat-footer"><button class="text-button" id="chat-clear" type="button">Clear</button><p class="hint" id="chat-note">Demo answers. No live AI.</p></div>
       </section>
     </div>
 
     <section class="block activity pane-activity" id="activity" aria-labelledby="activity-heading">
       <header class="block-head"><h2 id="activity-heading">Activity</h2><span class="scope" id="activity-scope">Saved in this browser</span></header>
       <div class="empty" id="activity-empty">
-        <p><strong>No activity recorded yet.</strong> Connections, commands and receipts are kept here, in this browser only.</p>
+        <p><strong>Nothing yet.</strong> Connections, commands and receipts appear here.</p>
       </div>
       <div id="activity-body" hidden>
         <h3 id="commands-heading">Commands</h3>
         <ol class="ledger" id="command-list" aria-labelledby="commands-heading"></ol>
         <h3 id="log-heading">Log</h3>
         <ol class="log" id="event-list" aria-labelledby="log-heading"></ol>
-        <button class="text-button" id="clear-history" type="button">Clear this history</button>
+        <button class="text-button" id="clear-history" type="button">Clear history</button>
       </div>
     </section>
   </main>
 
   <footer class="foot">
-    <p>AIoT Parking, a Khalifa University senior design project.</p>
-    <p>Command path: website, cloud MQTT, ESP32, 433 MHz radio.</p>
+    <p>AIoT Parking · Khalifa University senior design project</p>
+    <p>Website → MQTT → ESP32 → 433 MHz radio</p>
   </footer>
   <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
-  <noscript><p class="notice">Enable JavaScript to connect to the broker or run the simulation.</p></noscript>
+  <noscript><p class="notice">Turn on JavaScript to use this site.</p></noscript>
 </body>
 </html>

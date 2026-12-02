@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-11T19:43:27.061159Z",
+  "generatedAt": "2026-12-02T19:40:44.799747Z",
   "dataSource": {
     "kind": "sample",
     "label": "SAMPLE data, not real counts",
     "rows": 8760,
-    "from": "2025-11-11T23:00:00+04:00",
-    "to": "2026-11-11T22:00:00+04:00"
+    "from": "2025-12-02T23:00:00+04:00",
+    "to": "2026-12-02T22:00:00+04:00"
   },
   "model": {
     "name": "Seasonal Moving Average, same hour over 8 weeks",
@@ -18,41 +18,42 @@
       "lowestTestMae": "seasonal",
       "models": {
         "sma": {
-          "label": "Moving Average, last 1 hours (SDP1 model)",
+          "label": "Moving Average, last 1 hour (SDP1 model)",
           "k": 1,
           "unit": "hours",
-          "validationMae": 5.128,
-          "testMae": 5.068,
+          "validationMae": 4.653,
+          "testMae": 5.206,
           "horizon": "1 hour ahead"
         },
         "seasonal": {
           "label": "Seasonal Moving Average, same hour over 8 weeks",
           "k": 8,
           "unit": "weeks",
-          "validationMae": 3.927,
-          "testMae": 2.614,
+          "validationMae": 3.609,
+          "testMae": 2.798,
           "horizon": "1 day or more ahead"
         },
         "naiveHour": {
           "label": "Baseline: same as the previous hour",
           "k": null,
           "unit": null,
-          "testMae": 5.068,
+          "testMae": 5.206,
           "horizon": "1 hour ahead"
         },
         "naiveWeek": {
           "label": "Baseline: same hour last week",
           "k": null,
           "unit": null,
-          "testMae": 3.425,
+          "testMae": 3.589,
           "horizon": "1 day or more ahead"
         }
       }
     }
   },
   "pricing": {
+    "available": true,
     "theta": 0.6,
-    "capacityEntriesPerHour": 60,
+    "capacityEntriesPerHour": 61,
     "capacityNote": "Capacity proxy: the 99th-percentile hour in the data. Replace with the real capacity.",
     "offPeakAed": [
       2.0,
@@ -64,10 +65,857 @@
     ],
     "note": "Prices are model output. The project has no payment system and nothing is charged."
   },
+  "backtest": {
+    "model": "seasonal",
+    "hours": 168,
+    "mae": 4.06,
+    "points": [
+      {
+        "hour": "2026-11-25T23:00:00+04:00",
+        "actual": 2,
+        "predicted": 1.2
+      },
+      {
+        "hour": "2026-11-26T00:00:00+04:00",
+        "actual": 3,
+        "predicted": 1.0
+      },
+      {
+        "hour": "2026-11-26T01:00:00+04:00",
+        "actual": 3,
+        "predicted": 1.1
+      },
+      {
+        "hour": "2026-11-26T02:00:00+04:00",
+        "actual": 1,
+        "predicted": 1.2
+      },
+      {
+        "hour": "2026-11-26T03:00:00+04:00",
+        "actual": 0,
+        "predicted": 1.2
+      },
+      {
+        "hour": "2026-11-26T04:00:00+04:00",
+        "actual": 1,
+        "predicted": 2.5
+      },
+      {
+        "hour": "2026-11-26T05:00:00+04:00",
+        "actual": 3,
+        "predicted": 3.6
+      },
+      {
+        "hour": "2026-11-26T06:00:00+04:00",
+        "actual": 16,
+        "predicted": 13.5
+      },
+      {
+        "hour": "2026-11-26T07:00:00+04:00",
+        "actual": 33,
+        "predicted": 36.5
+      },
+      {
+        "hour": "2026-11-26T08:00:00+04:00",
+        "actual": 63,
+        "predicted": 48.5
+      },
+      {
+        "hour": "2026-11-26T09:00:00+04:00",
+        "actual": 23,
+        "predicted": 31.9
+      },
+      {
+        "hour": "2026-11-26T10:00:00+04:00",
+        "actual": 25,
+        "predicted": 24.8
+      },
+      {
+        "hour": "2026-11-26T11:00:00+04:00",
+        "actual": 43,
+        "predicted": 27.1
+      },
+      {
+        "hour": "2026-11-26T12:00:00+04:00",
+        "actual": 40,
+        "predicted": 38.0
+      },
+      {
+        "hour": "2026-11-26T13:00:00+04:00",
+        "actual": 47,
+        "predicted": 43.5
+      },
+      {
+        "hour": "2026-11-26T14:00:00+04:00",
+        "actual": 37,
+        "predicted": 29.1
+      },
+      {
+        "hour": "2026-11-26T15:00:00+04:00",
+        "actual": 19,
+        "predicted": 25.4
+      },
+      {
+        "hour": "2026-11-26T16:00:00+04:00",
+        "actual": 26,
+        "predicted": 21.4
+      },
+      {
+        "hour": "2026-11-26T17:00:00+04:00",
+        "actual": 8,
+        "predicted": 17.4
+      },
+      {
+        "hour": "2026-11-26T18:00:00+04:00",
+        "actual": 8,
+        "predicted": 8.1
+      },
+      {
+        "hour": "2026-11-26T19:00:00+04:00",
+        "actual": 10,
+        "predicted": 5.4
+      },
+      {
+        "hour": "2026-11-26T20:00:00+04:00",
+        "actual": 6,
+        "predicted": 4.1
+      },
+      {
+        "hour": "2026-11-26T21:00:00+04:00",
+        "actual": 4,
+        "predicted": 1.5
+      },
+      {
+        "hour": "2026-11-26T22:00:00+04:00",
+        "actual": 2,
+        "predicted": 2.0
+      },
+      {
+        "hour": "2026-11-26T23:00:00+04:00",
+        "actual": 2,
+        "predicted": 1.6
+      },
+      {
+        "hour": "2026-11-27T00:00:00+04:00",
+        "actual": 1,
+        "predicted": 0.8
+      },
+      {
+        "hour": "2026-11-27T01:00:00+04:00",
+        "actual": 2,
+        "predicted": 0.5
+      },
+      {
+        "hour": "2026-11-27T02:00:00+04:00",
+        "actual": 2,
+        "predicted": 0.2
+      },
+      {
+        "hour": "2026-11-27T03:00:00+04:00",
+        "actual": 1,
+        "predicted": 1.0
+      },
+      {
+        "hour": "2026-11-27T04:00:00+04:00",
+        "actual": 0,
+        "predicted": 1.2
+      },
+      {
+        "hour": "2026-11-27T05:00:00+04:00",
+        "actual": 0,
+        "predicted": 1.9
+      },
+      {
+        "hour": "2026-11-27T06:00:00+04:00",
+        "actual": 8,
+        "predicted": 6.9
+      },
+      {
+        "hour": "2026-11-27T07:00:00+04:00",
+        "actual": 15,
+        "predicted": 19.8
+      },
+      {
+        "hour": "2026-11-27T08:00:00+04:00",
+        "actual": 24,
+        "predicted": 29.0
+      },
+      {
+        "hour": "2026-11-27T09:00:00+04:00",
+        "actual": 13,
+        "predicted": 17.5
+      },
+      {
+        "hour": "2026-11-27T10:00:00+04:00",
+        "actual": 24,
+        "predicted": 13.5
+      },
+      {
+        "hour": "2026-11-27T11:00:00+04:00",
+        "actual": 15,
+        "predicted": 16.0
+      },
+      {
+        "hour": "2026-11-27T12:00:00+04:00",
+        "actual": 19,
+        "predicted": 18.8
+      },
+      {
+        "hour": "2026-11-27T13:00:00+04:00",
+        "actual": 27,
+        "predicted": 20.1
+      },
+      {
+        "hour": "2026-11-27T14:00:00+04:00",
+        "actual": 12,
+        "predicted": 17.2
+      },
+      {
+        "hour": "2026-11-27T15:00:00+04:00",
+        "actual": 18,
+        "predicted": 15.0
+      },
+      {
+        "hour": "2026-11-27T16:00:00+04:00",
+        "actual": 12,
+        "predicted": 12.4
+      },
+      {
+        "hour": "2026-11-27T17:00:00+04:00",
+        "actual": 7,
+        "predicted": 8.4
+      },
+      {
+        "hour": "2026-11-27T18:00:00+04:00",
+        "actual": 5,
+        "predicted": 5.6
+      },
+      {
+        "hour": "2026-11-27T19:00:00+04:00",
+        "actual": 2,
+        "predicted": 2.9
+      },
+      {
+        "hour": "2026-11-27T20:00:00+04:00",
+        "actual": 2,
+        "predicted": 2.4
+      },
+      {
+        "hour": "2026-11-27T21:00:00+04:00",
+        "actual": 1,
+        "predicted": 1.4
+      },
+      {
+        "hour": "2026-11-27T22:00:00+04:00",
+        "actual": 0,
+        "predicted": 1.0
+      },
+      {
+        "hour": "2026-11-27T23:00:00+04:00",
+        "actual": 0,
+        "predicted": 0.6
+      },
+      {
+        "hour": "2026-11-28T00:00:00+04:00",
+        "actual": 1,
+        "predicted": 0.2
+      },
+      {
+        "hour": "2026-11-28T01:00:00+04:00",
+        "actual": 2,
+        "predicted": 0.6
+      },
+      {
+        "hour": "2026-11-28T02:00:00+04:00",
+        "actual": 0,
+        "predicted": 1.0
+      },
+      {
+        "hour": "2026-11-28T03:00:00+04:00",
+        "actual": 1,
+        "predicted": 0.6
+      },
+      {
+        "hour": "2026-11-28T04:00:00+04:00",
+        "actual": 1,
+        "predicted": 0.8
+      },
+      {
+        "hour": "2026-11-28T05:00:00+04:00",
+        "actual": 1,
+        "predicted": 1.2
+      },
+      {
+        "hour": "2026-11-28T06:00:00+04:00",
+        "actual": 9,
+        "predicted": 3.4
+      },
+      {
+        "hour": "2026-11-28T07:00:00+04:00",
+        "actual": 8,
+        "predicted": 8.6
+      },
+      {
+        "hour": "2026-11-28T08:00:00+04:00",
+        "actual": 14,
+        "predicted": 12.6
+      },
+      {
+        "hour": "2026-11-28T09:00:00+04:00",
+        "actual": 6,
+        "predicted": 5.8
+      },
+      {
+        "hour": "2026-11-28T10:00:00+04:00",
+        "actual": 6,
+        "predicted": 5.6
+      },
+      {
+        "hour": "2026-11-28T11:00:00+04:00",
+        "actual": 11,
+        "predicted": 6.5
+      },
+      {
+        "hour": "2026-11-28T12:00:00+04:00",
+        "actual": 7,
+        "predicted": 9.9
+      },
+      {
+        "hour": "2026-11-28T13:00:00+04:00",
+        "actual": 9,
+        "predicted": 8.9
+      },
+      {
+        "hour": "2026-11-28T14:00:00+04:00",
+        "actual": 10,
+        "predicted": 5.8
+      },
+      {
+        "hour": "2026-11-28T15:00:00+04:00",
+        "actual": 0,
+        "predicted": 4.0
+      },
+      {
+        "hour": "2026-11-28T16:00:00+04:00",
+        "actual": 5,
+        "predicted": 4.9
+      },
+      {
+        "hour": "2026-11-28T17:00:00+04:00",
+        "actual": 2,
+        "predicted": 2.0
+      },
+      {
+        "hour": "2026-11-28T18:00:00+04:00",
+        "actual": 4,
+        "predicted": 2.0
+      },
+      {
+        "hour": "2026-11-28T19:00:00+04:00",
+        "actual": 2,
+        "predicted": 2.0
+      },
+      {
+        "hour": "2026-11-28T20:00:00+04:00",
+        "actual": 1,
+        "predicted": 0.8
+      },
+      {
+        "hour": "2026-11-28T21:00:00+04:00",
+        "actual": 0,
+        "predicted": 0.5
+      },
+      {
+        "hour": "2026-11-28T22:00:00+04:00",
+        "actual": 1,
+        "predicted": 0.5
+      },
+      {
+        "hour": "2026-11-28T23:00:00+04:00",
+        "actual": 1,
+        "predicted": 0.4
+      },
+      {
+        "hour": "2026-11-29T00:00:00+04:00",
+        "actual": 1,
+        "predicted": 0.5
+      },
+      {
+        "hour": "2026-11-29T01:00:00+04:00",
+        "actual": 0,
+        "predicted": 0.6
+      },
+      {
+        "hour": "2026-11-29T02:00:00+04:00",
+        "actual": 1,
+        "predicted": 0.5
+      },
+      {
+        "hour": "2026-11-29T03:00:00+04:00",
+        "actual": 1,
+        "predicted": 0.5
+      },
+      {
+        "hour": "2026-11-29T04:00:00+04:00",
+        "actual": 2,
+        "predicted": 0.9
+      },
+      {
+        "hour": "2026-11-29T05:00:00+04:00",
+        "actual": 2,
+        "predicted": 0.8
+      },
+      {
+        "hour": "2026-11-29T06:00:00+04:00",
+        "actual": 5,
+        "predicted": 3.9
+      },
+      {
+        "hour": "2026-11-29T07:00:00+04:00",
+        "actual": 8,
+        "predicted": 6.5
+      },
+      {
+        "hour": "2026-11-29T08:00:00+04:00",
+        "actual": 12,
+        "predicted": 11.5
+      },
+      {
+        "hour": "2026-11-29T09:00:00+04:00",
+        "actual": 11,
+        "predicted": 7.6
+      },
+      {
+        "hour": "2026-11-29T10:00:00+04:00",
+        "actual": 4,
+        "predicted": 6.2
+      },
+      {
+        "hour": "2026-11-29T11:00:00+04:00",
+        "actual": 8,
+        "predicted": 5.6
+      },
+      {
+        "hour": "2026-11-29T12:00:00+04:00",
+        "actual": 9,
+        "predicted": 9.4
+      },
+      {
+        "hour": "2026-11-29T13:00:00+04:00",
+        "actual": 16,
+        "predicted": 7.9
+      },
+      {
+        "hour": "2026-11-29T14:00:00+04:00",
+        "actual": 5,
+        "predicted": 5.9
+      },
+      {
+        "hour": "2026-11-29T15:00:00+04:00",
+        "actual": 7,
+        "predicted": 4.9
+      },
+      {
+        "hour": "2026-11-29T16:00:00+04:00",
+        "actual": 4,
+        "predicted": 4.5
+      },
+      {
+        "hour": "2026-11-29T17:00:00+04:00",
+        "actual": 3,
+        "predicted": 2.5
+      },
+      {
+        "hour": "2026-11-29T18:00:00+04:00",
+        "actual": 3,
+        "predicted": 2.2
+      },
+      {
+        "hour": "2026-11-29T19:00:00+04:00",
+        "actual": 1,
+        "predicted": 1.2
+      },
+      {
+        "hour": "2026-11-29T20:00:00+04:00",
+        "actual": 1,
+        "predicted": 1.0
+      },
+      {
+        "hour": "2026-11-29T21:00:00+04:00",
+        "actual": 0,
+        "predicted": 0.8
+      },
+      {
+        "hour": "2026-11-29T22:00:00+04:00",
+        "actual": 1,
+        "predicted": 0.6
+      },
+      {
+        "hour": "2026-11-29T23:00:00+04:00",
+        "actual": 0,
+        "predicted": 1.1
+      },
+      {
+        "hour": "2026-11-30T00:00:00+04:00",
+        "actual": 1,
+        "predicted": 1.2
+      },
+      {
+        "hour": "2026-11-30T01:00:00+04:00",
+        "actual": 2,
+        "predicted": 1.4
+      },
+      {
+        "hour": "2026-11-30T02:00:00+04:00",
+        "actual": 1,
+        "predicted": 1.1
+      },
+      {
+        "hour": "2026-11-30T03:00:00+04:00",
+        "actual": 3,
+        "predicted": 0.5
+      },
+      {
+        "hour": "2026-11-30T04:00:00+04:00",
+        "actual": 1,
+        "predicted": 1.2
+      },
+      {
+        "hour": "2026-11-30T05:00:00+04:00",
+        "actual": 5,
+        "predicted": 4.0
+      },
+      {
+        "hour": "2026-11-30T06:00:00+04:00",
+        "actual": 14,
+        "predicted": 12.5
+      },
+      {
+        "hour": "2026-11-30T07:00:00+04:00",
+        "actual": 52,
+        "predicted": 35.0
+      },
+      {
+        "hour": "2026-11-30T08:00:00+04:00",
+        "actual": 44,
+        "predicted": 51.0
+      },
+      {
+        "hour": "2026-11-30T09:00:00+04:00",
+        "actual": 27,
+        "predicted": 32.5
+      },
+      {
+        "hour": "2026-11-30T10:00:00+04:00",
+        "actual": 20,
+        "predicted": 26.2
+      },
+      {
+        "hour": "2026-11-30T11:00:00+04:00",
+        "actual": 25,
+        "predicted": 26.6
+      },
+      {
+        "hour": "2026-11-30T12:00:00+04:00",
+        "actual": 44,
+        "predicted": 37.0
+      },
+      {
+        "hour": "2026-11-30T13:00:00+04:00",
+        "actual": 39,
+        "predicted": 36.8
+      },
+      {
+        "hour": "2026-11-30T14:00:00+04:00",
+        "actual": 38,
+        "predicted": 28.8
+      },
+      {
+        "hour": "2026-11-30T15:00:00+04:00",
+        "actual": 15,
+        "predicted": 22.6
+      },
+      {
+        "hour": "2026-11-30T16:00:00+04:00",
+        "actual": 20,
+        "predicted": 20.4
+      },
+      {
+        "hour": "2026-11-30T17:00:00+04:00",
+        "actual": 20,
+        "predicted": 12.6
+      },
+      {
+        "hour": "2026-11-30T18:00:00+04:00",
+        "actual": 9,
+        "predicted": 8.8
+      },
+      {
+        "hour": "2026-11-30T19:00:00+04:00",
+        "actual": 9,
+        "predicted": 6.6
+      },
+      {
+        "hour": "2026-11-30T20:00:00+04:00",
+        "actual": 1,
+        "predicted": 4.4
+      },
+      {
+        "hour": "2026-11-30T21:00:00+04:00",
+        "actual": 0,
+        "predicted": 2.4
+      },
+      {
+        "hour": "2026-11-30T22:00:00+04:00",
+        "actual": 3,
+        "predicted": 2.4
+      },
+      {
+        "hour": "2026-11-30T23:00:00+04:00",
+        "actual": 0,
+        "predicted": 0.8
+      },
+      {
+        "hour": "2026-12-01T00:00:00+04:00",
+        "actual": 3,
+        "predicted": 0.4
+      },
+      {
+        "hour": "2026-12-01T01:00:00+04:00",
+        "actual": 0,
+        "predicted": 0.8
+      },
+      {
+        "hour": "2026-12-01T02:00:00+04:00",
+        "actual": 2,
+        "predicted": 1.2
+      },
+      {
+        "hour": "2026-12-01T03:00:00+04:00",
+        "actual": 2,
+        "predicted": 0.8
+      },
+      {
+        "hour": "2026-12-01T04:00:00+04:00",
+        "actual": 6,
+        "predicted": 2.2
+      },
+      {
+        "hour": "2026-12-01T05:00:00+04:00",
+        "actual": 6,
+        "predicted": 3.1
+      },
+      {
+        "hour": "2026-12-01T06:00:00+04:00",
+        "actual": 23,
+        "predicted": 13.6
+      },
+      {
+        "hour": "2026-12-01T07:00:00+04:00",
+        "actual": 42,
+        "predicted": 35.9
+      },
+      {
+        "hour": "2026-12-01T08:00:00+04:00",
+        "actual": 67,
+        "predicted": 46.8
+      },
+      {
+        "hour": "2026-12-01T09:00:00+04:00",
+        "actual": 59,
+        "predicted": 34.6
+      },
+      {
+        "hour": "2026-12-01T10:00:00+04:00",
+        "actual": 41,
+        "predicted": 22.9
+      },
+      {
+        "hour": "2026-12-01T11:00:00+04:00",
+        "actual": 42,
+        "predicted": 30.8
+      },
+      {
+        "hour": "2026-12-01T12:00:00+04:00",
+        "actual": 56,
+        "predicted": 37.5
+      },
+      {
+        "hour": "2026-12-01T13:00:00+04:00",
+        "actual": 63,
+        "predicted": 39.0
+      },
+      {
+        "hour": "2026-12-01T14:00:00+04:00",
+        "actual": 38,
+        "predicted": 26.8
+      },
+      {
+        "hour": "2026-12-01T15:00:00+04:00",
+        "actual": 27,
+        "predicted": 21.6
+      },
+      {
+        "hour": "2026-12-01T16:00:00+04:00",
+        "actual": 33,
+        "predicted": 19.4
+      },
+      {
+        "hour": "2026-12-01T17:00:00+04:00",
+        "actual": 22,
+        "predicted": 16.2
+      },
+      {
+        "hour": "2026-12-01T18:00:00+04:00",
+        "actual": 11,
+        "predicted": 9.0
+      },
+      {
+        "hour": "2026-12-01T19:00:00+04:00",
+        "actual": 7,
+        "predicted": 4.2
+      },
+      {
+        "hour": "2026-12-01T20:00:00+04:00",
+        "actual": 2,
+        "predicted": 4.2
+      },
+      {
+        "hour": "2026-12-01T21:00:00+04:00",
+        "actual": 2,
+        "predicted": 3.1
+      },
+      {
+        "hour": "2026-12-01T22:00:00+04:00",
+        "actual": 6,
+        "predicted": 1.4
+      },
+      {
+        "hour": "2026-12-01T23:00:00+04:00",
+        "actual": 0,
+        "predicted": 1.5
+      },
+      {
+        "hour": "2026-12-02T00:00:00+04:00",
+        "actual": 1,
+        "predicted": 0.9
+      },
+      {
+        "hour": "2026-12-02T01:00:00+04:00",
+        "actual": 0,
+        "predicted": 0.9
+      },
+      {
+        "hour": "2026-12-02T02:00:00+04:00",
+        "actual": 2,
+        "predicted": 1.4
+      },
+      {
+        "hour": "2026-12-02T03:00:00+04:00",
+        "actual": 2,
+        "predicted": 1.0
+      },
+      {
+        "hour": "2026-12-02T04:00:00+04:00",
+        "actual": 0,
+        "predicted": 2.1
+      },
+      {
+        "hour": "2026-12-02T05:00:00+04:00",
+        "actual": 5,
+        "predicted": 2.9
+      },
+      {
+        "hour": "2026-12-02T06:00:00+04:00",
+        "actual": 22,
+        "predicted": 12.6
+      },
+      {
+        "hour": "2026-12-02T07:00:00+04:00",
+        "actual": 48,
+        "predicted": 35.4
+      },
+      {
+        "hour": "2026-12-02T08:00:00+04:00",
+        "actual": 63,
+        "predicted": 50.9
+      },
+      {
+        "hour": "2026-12-02T09:00:00+04:00",
+        "actual": 46,
+        "predicted": 35.4
+      },
+      {
+        "hour": "2026-12-02T10:00:00+04:00",
+        "actual": 38,
+        "predicted": 24.6
+      },
+      {
+        "hour": "2026-12-02T11:00:00+04:00",
+        "actual": 41,
+        "predicted": 27.0
+      },
+      {
+        "hour": "2026-12-02T12:00:00+04:00",
+        "actual": 61,
+        "predicted": 35.8
+      },
+      {
+        "hour": "2026-12-02T13:00:00+04:00",
+        "actual": 58,
+        "predicted": 39.2
+      },
+      {
+        "hour": "2026-12-02T14:00:00+04:00",
+        "actual": 37,
+        "predicted": 27.8
+      },
+      {
+        "hour": "2026-12-02T15:00:00+04:00",
+        "actual": 38,
+        "predicted": 28.0
+      },
+      {
+        "hour": "2026-12-02T16:00:00+04:00",
+        "actual": 35,
+        "predicted": 19.4
+      },
+      {
+        "hour": "2026-12-02T17:00:00+04:00",
+        "actual": 30,
+        "predicted": 13.2
+      },
+      {
+        "hour": "2026-12-02T18:00:00+04:00",
+        "actual": 12,
+        "predicted": 8.4
+      },
+      {
+        "hour": "2026-12-02T19:00:00+04:00",
+        "actual": 5,
+        "predicted": 5.5
+      },
+      {
+        "hour": "2026-12-02T20:00:00+04:00",
+        "actual": 8,
+        "predicted": 3.2
+      },
+      {
+        "hour": "2026-12-02T21:00:00+04:00",
+        "actual": 4,
+        "predicted": 2.0
+      },
+      {
+        "hour": "2026-12-02T22:00:00+04:00",
+        "actual": 3,
+        "predicted": 2.1
+      }
+    ]
+  },
   "calendarOverride": "Not applied yet. Exam and holiday weeks are in the data and appear as higher or lower counts, but no rule overrides the forecast for them.",
   "forecast": [
     {
-      "hour": "2026-11-11T23:00:00+04:00",
+      "hour": "2026-12-02T23:00:00+04:00",
       "predicted": 1.5,
       "ratio": 0.025,
       "tier": "off-peak",
@@ -75,175 +923,175 @@
       "sameHourLastWeek": 2
     },
     {
-      "hour": "2026-11-12T00:00:00+04:00",
+      "hour": "2026-12-03T00:00:00+04:00",
       "predicted": 1.1,
-      "ratio": 0.019,
+      "ratio": 0.018,
       "tier": "off-peak",
       "priceAed": 2.0,
       "sameHourLastWeek": 3
     },
     {
-      "hour": "2026-11-12T01:00:00+04:00",
+      "hour": "2026-12-03T01:00:00+04:00",
       "predicted": 1.2,
-      "ratio": 0.021,
+      "ratio": 0.02,
       "tier": "off-peak",
       "priceAed": 2.0,
       "sameHourLastWeek": 3
     },
     {
-      "hour": "2026-11-12T02:00:00+04:00",
+      "hour": "2026-12-03T02:00:00+04:00",
       "predicted": 1.1,
-      "ratio": 0.019,
+      "ratio": 0.018,
       "tier": "off-peak",
       "priceAed": 2.0,
       "sameHourLastWeek": 1
     },
     {
-      "hour": "2026-11-12T03:00:00+04:00",
+      "hour": "2026-12-03T03:00:00+04:00",
       "predicted": 1.2,
-      "ratio": 0.021,
+      "ratio": 0.02,
       "tier": "off-peak",
       "priceAed": 2.0,
       "sameHourLastWeek": 0
     },
     {
-      "hour": "2026-11-12T04:00:00+04:00",
+      "hour": "2026-12-03T04:00:00+04:00",
       "predicted": 2.2,
-      "ratio": 0.037,
+      "ratio": 0.036,
       "tier": "off-peak",
       "priceAed": 2.0,
       "sameHourLastWeek": 1
     },
     {
-      "hour": "2026-11-12T05:00:00+04:00",
+      "hour": "2026-12-03T05:00:00+04:00",
       "predicted": 3.5,
-      "ratio": 0.058,
+      "ratio": 0.057,
       "tier": "off-peak",
       "priceAed": 2.0,
       "sameHourLastWeek": 3
     },
     {
-      "hour": "2026-11-12T06:00:00+04:00",
-      "predicted": 13.8,
-      "ratio": 0.229,
+      "hour": "2026-12-03T06:00:00+04:00",
+      "predicted": 13.9,
+      "ratio": 0.228,
       "tier": "off-peak",
       "priceAed": 2.5,
-      "sameHourLastWeek": 15
+      "sameHourLastWeek": 16
     },
     {
-      "hour": "2026-11-12T07:00:00+04:00",
-      "predicted": 36.6,
-      "ratio": 0.61,
+      "hour": "2026-12-03T07:00:00+04:00",
+      "predicted": 37.1,
+      "ratio": 0.608,
       "tier": "peak",
       "priceAed": 7.0,
-      "sameHourLastWeek": 32
+      "sameHourLastWeek": 33
     },
     {
-      "hour": "2026-11-12T08:00:00+04:00",
-      "predicted": 48.8,
-      "ratio": 0.812,
+      "hour": "2026-12-03T08:00:00+04:00",
+      "predicted": 49.1,
+      "ratio": 0.805,
       "tier": "peak",
       "priceAed": 8.5,
-      "sameHourLastWeek": 62
+      "sameHourLastWeek": 63
     },
     {
-      "hour": "2026-11-12T09:00:00+04:00",
-      "predicted": 29.9,
-      "ratio": 0.498,
+      "hour": "2026-12-03T09:00:00+04:00",
+      "predicted": 30.2,
+      "ratio": 0.495,
       "tier": "off-peak",
       "priceAed": 3.0,
-      "sameHourLastWeek": 22
+      "sameHourLastWeek": 23
     },
     {
-      "hour": "2026-11-12T10:00:00+04:00",
-      "predicted": 23.8,
-      "ratio": 0.396,
-      "tier": "off-peak",
-      "priceAed": 2.5,
-      "sameHourLastWeek": 24
-    },
-    {
-      "hour": "2026-11-12T11:00:00+04:00",
-      "predicted": 29.0,
-      "ratio": 0.483,
-      "tier": "off-peak",
-      "priceAed": 3.0,
-      "sameHourLastWeek": 42
-    },
-    {
-      "hour": "2026-11-12T12:00:00+04:00",
-      "predicted": 38.0,
-      "ratio": 0.633,
-      "tier": "peak",
-      "priceAed": 7.0,
-      "sameHourLastWeek": 40
-    },
-    {
-      "hour": "2026-11-12T13:00:00+04:00",
-      "predicted": 43.1,
-      "ratio": 0.719,
-      "tier": "peak",
-      "priceAed": 8.0,
-      "sameHourLastWeek": 46
-    },
-    {
-      "hour": "2026-11-12T14:00:00+04:00",
-      "predicted": 30.1,
-      "ratio": 0.502,
-      "tier": "off-peak",
-      "priceAed": 3.0,
-      "sameHourLastWeek": 36
-    },
-    {
-      "hour": "2026-11-12T15:00:00+04:00",
-      "predicted": 25.2,
-      "ratio": 0.421,
-      "tier": "off-peak",
-      "priceAed": 2.5,
-      "sameHourLastWeek": 19
-    },
-    {
-      "hour": "2026-11-12T16:00:00+04:00",
-      "predicted": 21.1,
-      "ratio": 0.352,
+      "hour": "2026-12-03T10:00:00+04:00",
+      "predicted": 24.2,
+      "ratio": 0.397,
       "tier": "off-peak",
       "priceAed": 2.5,
       "sameHourLastWeek": 25
     },
     {
-      "hour": "2026-11-12T17:00:00+04:00",
-      "predicted": 15.1,
+      "hour": "2026-12-03T11:00:00+04:00",
+      "predicted": 29.4,
+      "ratio": 0.482,
+      "tier": "off-peak",
+      "priceAed": 3.0,
+      "sameHourLastWeek": 43
+    },
+    {
+      "hour": "2026-12-03T12:00:00+04:00",
+      "predicted": 38.4,
+      "ratio": 0.63,
+      "tier": "peak",
+      "priceAed": 7.0,
+      "sameHourLastWeek": 40
+    },
+    {
+      "hour": "2026-12-03T13:00:00+04:00",
+      "predicted": 43.5,
+      "ratio": 0.713,
+      "tier": "peak",
+      "priceAed": 8.0,
+      "sameHourLastWeek": 47
+    },
+    {
+      "hour": "2026-12-03T14:00:00+04:00",
+      "predicted": 30.2,
+      "ratio": 0.495,
+      "tier": "off-peak",
+      "priceAed": 3.0,
+      "sameHourLastWeek": 37
+    },
+    {
+      "hour": "2026-12-03T15:00:00+04:00",
+      "predicted": 25.5,
+      "ratio": 0.418,
+      "tier": "off-peak",
+      "priceAed": 2.5,
+      "sameHourLastWeek": 19
+    },
+    {
+      "hour": "2026-12-03T16:00:00+04:00",
+      "predicted": 21.5,
+      "ratio": 0.352,
+      "tier": "off-peak",
+      "priceAed": 2.5,
+      "sameHourLastWeek": 26
+    },
+    {
+      "hour": "2026-12-03T17:00:00+04:00",
+      "predicted": 15.4,
       "ratio": 0.252,
       "tier": "off-peak",
       "priceAed": 2.5,
       "sameHourLastWeek": 8
     },
     {
-      "hour": "2026-11-12T18:00:00+04:00",
+      "hour": "2026-12-03T18:00:00+04:00",
       "predicted": 8.4,
-      "ratio": 0.14,
+      "ratio": 0.138,
       "tier": "off-peak",
       "priceAed": 2.0,
       "sameHourLastWeek": 8
     },
     {
-      "hour": "2026-11-12T19:00:00+04:00",
+      "hour": "2026-12-03T19:00:00+04:00",
       "predicted": 6.1,
-      "ratio": 0.102,
+      "ratio": 0.1,
       "tier": "off-peak",
       "priceAed": 2.0,
       "sameHourLastWeek": 10
     },
     {
-      "hour": "2026-11-12T20:00:00+04:00",
-      "predicted": 4.1,
+      "hour": "2026-12-03T20:00:00+04:00",
+      "predicted": 4.2,
       "ratio": 0.069,
       "tier": "off-peak",
       "priceAed": 2.0,
       "sameHourLastWeek": 6
     },
     {
-      "hour": "2026-11-12T21:00:00+04:00",
+      "hour": "2026-12-03T21:00:00+04:00",
       "predicted": 2.0,
       "ratio": 0.033,
       "tier": "off-peak",
@@ -251,7 +1099,7 @@
       "sameHourLastWeek": 4
     },
     {
-      "hour": "2026-11-12T22:00:00+04:00",
+      "hour": "2026-12-03T22:00:00+04:00",
       "predicted": 1.9,
       "ratio": 0.031,
       "tier": "off-peak",
