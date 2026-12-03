@@ -9,8 +9,8 @@
   <title>AIoT Parking</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=67f2befe45f4">
-  <script type="module" src="./app.js?v=28eab814715d"></script>
+  <link rel="stylesheet" href="./styles.css?v=023da776711f">
+  <script type="module" src="./app.js?v=3783ca3cb19d"></script>
 </head>
 <body data-mode="live" data-pane="parking" data-view="visitor">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -58,29 +58,22 @@
 
     <div class="col col-main">
       <section class="block parking pane-parking" id="parking" aria-labelledby="parking-heading">
-        <header class="block-head"><h1 class="parking-title" id="parking-heading">Find a space</h1><span class="scope" id="parking-scope">Demo lot</span></header>
-        <p class="data-banner parking-banner demo-banner" id="parking-banner"></p>
-        <div class="parking-summary">
-          <p class="parking-headline" id="parking-headline" aria-live="polite"></p>
-          <dl class="parking-totals" id="parking-totals">
-            <div data-state="available"><dt>Free</dt><dd id="parking-total-available">0</dd></div>
-            <div data-state="occupied"><dt>Taken</dt><dd id="parking-total-occupied">0</dd></div>
-            <div data-state="reserved"><dt>Booked</dt><dd id="parking-total-reserved">0</dd></div>
-            <div data-state="unavailable"><dt>Closed</dt><dd id="parking-total-unavailable">0</dd></div>
-          </dl>
+        <div class="garage-board">
+          <div class="garage-name">
+            <p class="garage-location">Khalifa University · Abu Dhabi</p>
+            <h1 class="parking-title" id="parking-heading">Main Campus</h1>
+            <p class="parking-headline" id="parking-headline" aria-live="polite"></p>
+            <p class="garage-source" id="parking-banner">Simulated availability</p>
+          </div>
+          <div class="floor-directory" role="group" aria-labelledby="directory-title">
+            <div class="directory-head"><h2 id="directory-title">Floor directory</h2><button type="button" class="floor-tab directory-all" data-floor="all" aria-pressed="true">All floors</button></div>
+            <div class="directory-grid" id="floor-filters"></div>
+          </div>
         </div>
         <p class="parking-hold" id="parking-hold" hidden><span id="parking-hold-label"></span><button type="button" class="text-button" id="parking-hold-open">Show pass</button><button type="button" class="text-button" id="parking-held-release">Cancel</button></p>
-        <div class="floor-tabs" role="group" aria-label="Show floor">
-          <button type="button" class="floor-tab" data-floor="all" aria-pressed="true">All</button>
-          <button type="button" class="floor-tab" data-floor="F1" aria-pressed="false">F1</button>
-          <button type="button" class="floor-tab" data-floor="F2" aria-pressed="false">F2</button>
-          <button type="button" class="floor-tab" data-floor="F3" aria-pressed="false">F3</button>
-          <button type="button" class="floor-tab" data-floor="F4" aria-pressed="false">F4</button>
-          <button type="button" class="floor-tab" data-floor="F5" aria-pressed="false">F5</button>
-          <button type="button" class="floor-tab" data-floor="F6" aria-pressed="false">F6</button>
-        </div>
         <div class="parking-workspace">
           <div class="parking-map">
+            <h2 class="map-heading" id="map-heading">Space map</h2>
             <ul class="parking-legend" aria-label="Space states">
               <li data-state="available"><span class="space-swatch" aria-hidden="true"></span>Free</li>
               <li data-state="occupied"><span class="space-swatch" aria-hidden="true"></span>Taken</li>
@@ -94,6 +87,7 @@
             <div class="parking-detail" id="parking-detail" aria-live="polite">
               <h3 id="parking-detail-title">Pick a free space</h3>
               <p id="parking-detail-body"></p>
+              <button type="button" class="secondary" id="parking-first" hidden></button>
 
               <div class="booking" id="booking" hidden>
                 <div class="hours" role="group" aria-label="How long">
@@ -107,8 +101,8 @@
 
               <div class="checkout" id="checkout" hidden>
                 <p class="checkout-line" id="checkout-line"></p>
-                <p class="fine">Demo payment. No card needed. Nothing is charged.</p>
-                <button type="button" class="primary" id="pay">Pay (demo)</button>
+                <p class="fine">Practice booking. No payment is taken.</p>
+                <button type="button" class="primary" id="pay">Confirm booking</button>
               </div>
 
               <div class="pass" id="pass" hidden>
@@ -127,7 +121,7 @@
               </div>
             </div>
             <details class="parking-scenario" id="parking-scenario">
-              <summary id="parking-scenario-summary">Demo time: Morning · 07:45</summary>
+              <summary id="parking-scenario-summary">Morning · 07:45</summary>
               <div class="parking-bar">
               <div class="parking-presets" role="group" aria-label="Time of day">
                 <button type="button" class="parking-preset" data-preset="morning" aria-pressed="true">Morning</button>
@@ -135,7 +129,7 @@
                 <button type="button" class="parking-preset" data-preset="evening" aria-pressed="false">Evening</button>
               </div>
               <div class="parking-time">
-                <p class="parking-clock"><span class="parking-clock-label">Demo time</span> <strong id="parking-clock">07:45</strong> <span class="parking-step" id="parking-step-text"></span></p>
+                <p class="parking-clock"><span class="parking-clock-label">Scenario time</span> <strong id="parking-clock">07:45</strong> <span class="parking-step" id="parking-step-text"></span></p>
                 <button type="button" class="secondary" id="parking-advance">+15 min</button>
                 <button type="button" class="text-button" id="parking-reset">Reset</button>
               </div>
@@ -146,11 +140,10 @@
       </section>
 
       <section class="block pane-arrival arrival" id="arrival" aria-labelledby="arrival-heading">
-        <p class="arrival-place">KU Main Campus · Demo car park · SAMPLE data</p>
-        <h1 id="arrival-heading">Which floor will have space when I arrive?</h1>
-        <p class="arrival-intro">Choose when you’ll leave to see which floors are likely to be full 30 minutes later.</p>
-        <p class="arrival-sample" id="arrival-sample"><strong>SAMPLE data.</strong> One autumn semester of invented readings for the six demo floors. Nothing here is measured at KU.</p>
-        <p id="arrival-status" role="status">Loading the sample semester…</p>
+        <p class="arrival-place">Main Campus</p>
+        <h1 id="arrival-heading">Plan your arrival</h1>
+        <p class="arrival-sample" id="arrival-sample">30-minute forecast · Simulated occupancy</p>
+        <p id="arrival-status" role="status">Loading forecast…</p>
         <button class="secondary" type="button" id="arrival-retry" hidden>Retry loading</button>
         <div id="arrival-content" hidden>
           <div class="arrival-controls">
@@ -166,7 +159,7 @@
           <ul id="arrival-lots" class="arrival-lots"></ul>
           <p class="fine" id="arrival-missing"></p>
         </div>
-        <details class="details" id="arrival-method" open><summary>How the machine learning works</summary>
+        <details class="details" id="arrival-method"><summary>About this forecast</summary>
           <p id="arrival-tree-method" hidden>A decision tree learns from earlier weeks in the simulated semester. It uses the floor, weekday, departure time, current free spaces and recent changes to predict whether the floor will be full. Floors it predicts will be full are excluded from recommendations.</p>
           <p>The space estimate uses the typical half-hour change on that floor. Earlier prediction errors set its range. A floor must have at least one space at the low end of its range to be recommended.</p>
         </details>
@@ -227,7 +220,7 @@
       </section>
 
       <section class="block demand pane-demand" id="demand" aria-labelledby="demand-heading">
-        <header class="block-head"><h2 id="demand-heading">Prices</h2><span class="scope" id="demand-scope">Loading</span></header>
+        <header class="block-head"><h2 id="demand-heading">Hourly rates</h2><span class="scope" id="demand-scope">Loading</span></header>
         <p class="data-banner" id="demand-banner" hidden></p>
         <div id="demand-body" hidden>
           <div class="price-now" aria-live="polite">
@@ -337,8 +330,7 @@
       </section>
 
       <section class="block assistant pane-assistant" id="assistant" aria-labelledby="assistant-heading">
-        <header class="block-head"><h2 id="assistant-heading">Ask</h2><span class="scope" id="assistant-source">Demo helper</span></header>
-        <div class="chat-welcome" id="chat-welcome"><p>Ask about free spaces, floors, prices or the gate.</p></div>
+        <header class="block-head"><h2 id="assistant-heading">Parking help</h2><span class="scope" id="assistant-source">Built-in answers</span></header>
         <div class="suggestions" role="group" aria-label="Suggested questions">
           <button type="button" class="suggestion" id="chat-availability">How many spaces are free?</button>
           <button type="button" class="suggestion" id="chat-floor">Which floor has the most free spaces?</button>
@@ -355,7 +347,7 @@
           </div>
           <p class="form-error" id="assistant-error" role="alert" hidden></p>
         </form>
-        <div class="chat-footer"><button class="text-button" id="chat-clear" type="button">Clear</button><p class="hint" id="chat-note">Demo answers. No live AI.</p></div>
+        <div class="chat-footer"><button class="text-button" id="chat-clear" type="button">Clear</button><p class="hint" id="chat-note"></p></div>
       </section>
     </div>
 
@@ -376,7 +368,7 @@
 
   <footer class="foot">
     <p>AIoT Parking · Khalifa University senior design project</p>
-    <p>Website → MQTT → ESP32 → 433 MHz radio</p>
+
   </footer>
   <p class="sr-only" id="announcement" role="status" aria-live="polite"></p>
   <noscript><p class="notice">Turn on JavaScript to use this site.</p></noscript>
