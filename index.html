@@ -9,8 +9,8 @@
   <title>AIoT Parking</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=a58ffd816764">
-  <script type="module" src="./app.js?v=496c96c704a6"></script>
+  <link rel="stylesheet" href="./styles.css?v=67f2befe45f4">
+  <script type="module" src="./app.js?v=28eab814715d"></script>
 </head>
 <body data-mode="live" data-pane="parking" data-view="visitor">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -19,6 +19,7 @@
     <symbol id="i-next" viewBox="0 0 24 24"><path d="M4 12h16m-6-6 6 6-6 6"/></symbol>
     <symbol id="i-controls" viewBox="0 0 24 24"><path d="M4 20V6m0 3h16M4 9l2-3m4 3 2-3m4 3 2-3"/><circle cx="4" cy="20" r="1"/></symbol>
     <symbol id="i-parking" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M10 17V7h3a3 3 0 0 1 0 6h-3"/></symbol>
+    <symbol id="i-forecast" viewBox="0 0 24 24"><path d="M3 4v16h18M5 15l4-4 3 2 7-8m-5 0h5v5"/></symbol>
     <symbol id="i-demand" viewBox="0 0 24 24"><path d="M4 20V10m5 10V4m5 16v-7m5 7V8"/></symbol>
     <symbol id="i-activity" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01"/></symbol>
     <symbol id="i-assistant" viewBox="0 0 24 24"><path d="M5 5h14v10H10l-5 4V5Z"/><path d="M9 9h6m-6 3h3"/></symbol>
@@ -35,6 +36,7 @@
     <a class="brand" href="#parking" data-pane="parking" aria-label="AIoT Parking, find a space">AIoT Parking</a>
     <nav class="tabs" aria-label="Sections">
       <a href="#parking" data-pane="parking" data-view="visitor" aria-current="page"><svg aria-hidden="true"><use href="#i-parking"/></svg><span>Park</span></a>
+      <a href="#arrival" data-pane="arrival" data-view="visitor"><svg aria-hidden="true"><use href="#i-forecast"/></svg><span>Arrival</span></a>
       <a href="#demand" data-pane="demand" data-view="visitor"><svg aria-hidden="true"><use href="#i-demand"/></svg><span>Prices</span></a>
       <a href="#assistant" data-pane="assistant" data-view="visitor"><svg aria-hidden="true"><use href="#i-assistant"/></svg><span>Ask</span></a>
       <a href="#controls" data-pane="controls" data-view="admin"><svg aria-hidden="true"><use href="#i-controls"/></svg><span>Gate</span></a>
@@ -141,6 +143,33 @@
             </details>
           </aside>
         </div>
+      </section>
+
+      <section class="block pane-arrival arrival" id="arrival" aria-labelledby="arrival-heading">
+        <p class="arrival-place">KU Main Campus · Demo car park · SAMPLE data</p>
+        <h1 id="arrival-heading">Which floor will have space when I arrive?</h1>
+        <p class="arrival-intro">Choose when you’ll leave to see which floors are likely to be full 30 minutes later.</p>
+        <p class="arrival-sample" id="arrival-sample"><strong>SAMPLE data.</strong> One autumn semester of invented readings for the six demo floors. Nothing here is measured at KU.</p>
+        <p id="arrival-status" role="status">Loading the sample semester…</p>
+        <button class="secondary" type="button" id="arrival-retry" hidden>Retry loading</button>
+        <div id="arrival-content" hidden>
+          <div class="arrival-controls">
+            <label>Day<select id="arrival-date"></select></label>
+            <label>Leave at<select id="arrival-time"></select></label>
+          </div>
+          <div class="arrival-result" aria-live="polite" aria-atomic="true">
+            <p id="arrival-eta"></p>
+            <h2 id="arrival-pick"></h2>
+            <p id="arrival-estimate"></p>
+          </div>
+          <h3 class="arrival-subhead">Floors when you arrive</h3>
+          <ul id="arrival-lots" class="arrival-lots"></ul>
+          <p class="fine" id="arrival-missing"></p>
+        </div>
+        <details class="details" id="arrival-method" open><summary>How the machine learning works</summary>
+          <p id="arrival-tree-method" hidden>A decision tree learns from earlier weeks in the simulated semester. It uses the floor, weekday, departure time, current free spaces and recent changes to predict whether the floor will be full. Floors it predicts will be full are excluded from recommendations.</p>
+          <p>The space estimate uses the typical half-hour change on that floor. Earlier prediction errors set its range. A floor must have at least one space at the low end of its range to be recommended.</p>
+        </details>
       </section>
 
       <section class="gate pane-controls" id="controls" aria-labelledby="gate-heading">
@@ -313,6 +342,7 @@
         <div class="suggestions" role="group" aria-label="Suggested questions">
           <button type="button" class="suggestion" id="chat-availability">How many spaces are free?</button>
           <button type="button" class="suggestion" id="chat-floor">Which floor has the most free spaces?</button>
+          <button type="button" class="suggestion" id="chat-arrival">Which floor should I try in 30 minutes?</button>
           <button type="button" class="suggestion" id="chat-peak">When are peak hours?</button>
           <button type="button" class="suggestion" id="chat-status">What is the gate status?</button>
         </div>
