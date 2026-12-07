@@ -3,5 +3,6 @@
   "commandTopic": "parking/barrier/command",
   "statusTopic": "parking/barrier/status",
   "deviceLabel": "Gate 01",
-  "assistantUrl": ""
+  "assistantUrl": "",
+  "visitorApiUrl": "https://preview-a385dd6a9e57de85.up.railway.app"
 }

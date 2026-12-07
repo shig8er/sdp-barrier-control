@@ -5,12 +5,12 @@
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <meta name="theme-color" content="#ffffff">
   <meta name="description" content="AIoT Parking, a Khalifa University senior design project: book a demo parking space, see forecast prices and open a real MQTT-controlled barrier from your phone.">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' wss://r19061f1.ala.asia-southeast1.emqxsl.com:8084; object-src 'none'; base-uri 'self'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; worker-src 'self' blob:; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self' wss://r19061f1.ala.asia-southeast1.emqxsl.com:8084 https://preview-a385dd6a9e57de85.up.railway.app; object-src 'none'; base-uri 'self'; form-action 'none'">
   <title>AIoT Parking</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./styles.css?v=a236111cf6e2">
-  <script type="module" src="./app.js?v=193cfc304c77"></script>
+  <script type="module" src="./app.js?v=df9637001b8f"></script>
 </head>
 <body data-mode="live" data-pane="parking" data-view="visitor">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -79,7 +79,7 @@
               <button class="primary" type="submit" value="login">Sign in</button>
               <button class="secondary" type="submit" value="register">Create account</button>
             </div>
-            <p class="fine">Passwords need at least 10 characters. This account demo stores accounts in the local simulation database only.</p>
+            <p class="fine">Use a password with at least 10 characters.</p>
           </form>
           <p id="visitor-account-status" role="status"></p>
           <button class="secondary" type="button" id="visitor-sign-out" hidden>Sign out</button>
