@@ -203,8 +203,8 @@ button.space[data-selected="true"], button.space[aria-pressed="true"] { z-index:
 .parking-detail h3 { margin: 0 0 4px; font-size: 17px; font-weight: 800; }
 .parking-detail p { color: var(--muted); font-size: 14px; }
 
-/* Booking, checkout, ticket pass & arrival status */
-.booking, .checkout, .pass { margin-top: 12px; }
+/* Booking, checkout and visitor gate controls */
+.booking, .checkout { margin-top: 12px; }
 .hours { display: inline-flex; gap: 4px; padding: 3px; border-radius: var(--radius); background: var(--canvas); }
 .hour-choice { min-width: 56px; min-height: 44px; padding: 0 10px; border: 1px solid transparent; border-radius: var(--radius-sm); background: transparent; color: var(--muted); font-size: 14px; font-weight: 700; transition: background-color .15s, color .15s, border-color .15s; }
 .hour-choice:hover { color: var(--ink); }
@@ -219,24 +219,19 @@ button.space[data-selected="true"], button.space[aria-pressed="true"] { z-index:
 .checkout .fine { margin-top: 0; font-size: 13px; }
 .checkout .primary { width: 100%; margin-top: 12px; }
 
-/* Ticket-like pass card */
-.pass { padding: 16px; border: 1px solid var(--blue-line); border-top: 4px solid var(--blue); border-radius: 10px; background: var(--ground); box-shadow: var(--shadow-sm); }
-.pass-line { display: flex; flex-direction: column; gap: 3px; margin: 0; }
-.pass-line strong { font-family: var(--mono); font-size: 24px; font-weight: 800; line-height: 1.05; letter-spacing: -.02em; color: var(--ink); }
-.pass-line span { color: var(--muted); font-size: 13.5px; font-weight: 600; line-height: 1.35; }
-.pass-code { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 12px 0 14px; padding: 9px 0; border-top: 1.5px dashed var(--rule-strong); border-bottom: 1.5px dashed var(--rule-strong); font-size: 12.5px !important; font-weight: 700; color: var(--muted); }
-.pass-code .mono { padding: 2px 8px; border: 1px solid var(--rule); border-radius: 4px; background: var(--canvas); color: var(--ink); font-size: 13.5px; font-weight: 800; letter-spacing: .06em; }
-.pass .primary { width: 100%; }
-#arrive-note { margin-top: 10px; font-size: 13px; line-height: 1.4; }
-.pass-gate { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-
-.entry-status { position: relative; margin: 12px 0 0; padding: 10px 12px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--canvas); color: var(--ink) !important; font-size: 13.5px !important; font-weight: 700; line-height: 1.4; }
-.entry-status[data-stage="sending"] { padding-left: 30px; border-color: var(--blue-line); background: var(--blue-soft); color: var(--blue-deep) !important; }
-.entry-status[data-stage="sending"]::before { content: ""; position: absolute; left: 11px; top: 15px; width: 9px; height: 9px; border-radius: 50%; background: var(--blue); }
-.entry-status[data-stage="sent"] { padding-left: 36px; border: 1.5px solid var(--green-line); border-left: 4px solid var(--green); background: var(--green-soft); color: var(--green) !important; }
-.entry-status[data-stage="sent"]::before { content: ""; position: absolute; left: 10px; top: 12px; width: 17px; height: 17px; border-radius: 50%; background: var(--green); }
-.entry-status[data-stage="sent"]::after { content: ""; position: absolute; left: 16px; top: 15px; width: 5px; height: 9px; border-right: 2px solid #fff; border-bottom: 2px solid #fff; transform: rotate(40deg); }
-.entry-status[data-stage="unconfirmed"] { border-color: var(--amber-line); border-left: 4px solid var(--amber); background: var(--amber-soft); color: var(--amber) !important; }
+.pass { margin: 16px 0; padding: 16px; border: 1px solid var(--rule); border-top: 4px solid var(--blue); background: var(--ground); scroll-margin-top: 110px; }
+.parking-gate-header { display: flex; align-items: baseline; justify-content: space-between; gap: 4px 20px; flex-wrap: wrap; }
+.parking-gate-header h2 { margin: 0; font-size: 1.25rem; }
+.pass-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 8px; margin: 0; font-size: 13px; }
+.pass-line strong { font-family: var(--mono); color: var(--ink); }
+.pass-line span { color: var(--muted); }
+.pass-gate { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-width: 360px; margin-top: 12px; }
+.pass-gate button { min-height: 44px; }
+#arrive-note, .entry-status { margin: 8px 0 0; font-size: 13px; line-height: 1.4; }
+.entry-status { font-weight: 700; }
+.entry-status[data-stage="sent"] { color: var(--green); }
+.entry-status[data-stage="unconfirmed"] { color: var(--amber); }
+#parking-release { margin-top: 8px; min-height: 44px; }
 
 .parking-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; margin-top: 12px; }
 .parking-actions .primary { flex: 1 1 auto; }
@@ -552,8 +547,6 @@ dd[data-state="warn"] { color: var(--amber); }
   ol.spaces.bay-row { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; }
   button.space { min-height: 48px; }
   .pass { padding: 12px; }
-  .pass-line strong { font-size: 22px; }
-  .pass-code { margin: 10px 0 12px; padding: 7px 0; }
   .price-now { padding: 14px; }
   .what-if { padding: 14px; }
   .suggestions { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }

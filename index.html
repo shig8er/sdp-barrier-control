@@ -9,8 +9,8 @@
   <title>AIoT Parking</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=a236111cf6e2">
-  <script type="module" src="./app.js?v=df9637001b8f"></script>
+  <link rel="stylesheet" href="./styles.css?v=fd50b4037b53">
+  <script type="module" src="./app.js?v=e67fa4c1864b"></script>
 </head>
 <body data-mode="live" data-pane="parking" data-view="visitor">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -56,7 +56,7 @@
 
   <main>
     <p class="notice" id="offline-notice" role="status" hidden><svg aria-hidden="true"><use href="#i-offline"/></svg><span>You are offline. Live commands are paused.</span></p>
-    <p class="notice access-notice" id="access-notice" role="status" hidden><span id="access-text">Gate access ready. Book a space, then use Open and Close on your pass.</span></p>
+    <p class="notice access-notice" id="access-notice" role="status" hidden><span id="access-text">Gate access ready. Book a space, then use Open and Close on Park.</span></p>
 
     <div class="col col-main">
       <section class="block parking pane-parking" id="parking" aria-labelledby="parking-heading">
@@ -96,7 +96,20 @@
             <div class="directory-grid" id="floor-filters"></div>
           </div>
         </div>
-        <p class="parking-hold" id="parking-hold" hidden><span id="parking-hold-label"></span><button type="button" class="text-button" id="parking-hold-open">Show pass</button><button type="button" class="text-button" id="parking-held-release">Cancel</button></p>
+        <section class="pass" id="pass" aria-labelledby="parking-gate-title" hidden>
+          <div class="parking-gate-header">
+            <h2 id="parking-gate-title" tabindex="-1">Gate controls</h2>
+            <p class="pass-line"><strong id="pass-space"></strong><span id="pass-until"></span></p>
+          </div>
+          <div class="pass-gate" role="group" aria-label="Gate">
+            <button type="button" class="primary" id="pass-open">Open gate</button>
+            <button type="button" class="secondary" id="pass-close">Close gate</button>
+          </div>
+          <p class="fine" id="arrive-note"></p>
+          <p class="entry-status" id="entry-status" role="status" hidden></p>
+          <button type="button" class="text-button" id="parking-release">Cancel booking</button>
+        </section>
+        <p class="parking-hold" id="parking-hold" hidden><span id="parking-hold-label"></span><button type="button" class="text-button" id="parking-hold-open">Show booking</button><button type="button" class="text-button" id="parking-held-release">Cancel</button></p>
         <div class="parking-workspace">
           <div class="parking-map">
             <h2 class="map-heading" id="map-heading">Space map</h2>
@@ -136,18 +149,9 @@
                 <button type="button" class="primary" id="pay">Confirm booking</button>
               </div>
 
-              <div class="pass" id="pass" hidden>
-                <p class="pass-line"><strong id="pass-space"></strong> <span id="pass-until"></span></p>
-                <p class="pass-code">Pass <span class="mono" id="pass-code"></span></p>
-                <div class="pass-gate" role="group" aria-label="Gate"><button type="button" class="primary" id="pass-open">Open</button><button type="button" class="primary" id="pass-close">Close</button></div>
-                <p class="entry-status" id="entry-status" role="status" hidden></p>
-                <p class="fine" id="arrive-note"></p>
-              </div>
-
               <div class="parking-actions">
                 <button type="button" class="primary" id="parking-reserve" hidden>Book</button>
                 <button type="button" class="text-button" id="checkout-back" hidden>Back</button>
-                <button type="button" class="secondary" id="parking-release" hidden>Cancel booking</button>
                 <button type="button" class="text-button" id="parking-dismiss" hidden>Close</button>
               </div>
             </div>
@@ -394,7 +398,8 @@
         </div>
         <ul id="visitor-activity-list"></ul>
         <section class="visitor-accounts" id="visitor-accounts" hidden aria-labelledby="visitor-accounts-title">
-          <h3 id="visitor-accounts-title">Visitor accounts</h3>
+          <h3 id="visitor-accounts-title">Visitor accounts and active bookings</h3>
+          <p class="hint">Booking times are shown in Dubai time.</p>
           <p class="hint">Revoke stops an account at once: sign-in, booking and gate. Its booking is cancelled.</p>
           <ul id="visitor-accounts-list"></ul>
         </section>
