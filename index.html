@@ -9,8 +9,8 @@
   <title>AIoT Parking</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=023da776711f">
-  <script type="module" src="./app.js?v=3783ca3cb19d"></script>
+  <link rel="stylesheet" href="./styles.css?v=a236111cf6e2">
+  <script type="module" src="./app.js?v=193cfc304c77"></script>
 </head>
 <body data-mode="live" data-pane="parking" data-view="visitor">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -27,6 +27,7 @@
     <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-9.5v.5"/></symbol>
     <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
     <symbol id="i-offline" viewBox="0 0 24 24"><path d="M3 3l18 18M8.5 16.5a5 5 0 0 1 7 0M5 13a10 10 0 0 1 4-2.5m4.5-.4A10 10 0 0 1 19 13M2 9.5a15 15 0 0 1 4-2.7m4.6-1.5A15 15 0 0 1 22 9.5"/><path d="M12 20h.01"/></symbol>
+    <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
     <symbol id="i-admin" viewBox="0 0 24 24"><path d="M12 3 4 6v6c0 4.5 3.4 8 8 9 4.6-1 8-4.5 8-9V6l-8-3Z"/></symbol>
   </svg>
 
@@ -47,6 +48,7 @@
       <button type="button" id="mode-live" aria-pressed="true">Live</button>
       <button type="button" id="mode-simulation" aria-pressed="false">Simulation</button>
     </div>
+    <button type="button" class="view-switch account-switch" id="account-switch" aria-expanded="false" aria-controls="visitor-account" hidden><svg aria-hidden="true"><use href="#i-user"/></svg><span id="account-switch-text">Account</span></button>
     <a class="view-switch" id="view-switch" href="#controls"><svg aria-hidden="true"><use href="#i-admin"/></svg><span id="view-switch-text">Admin</span></a>
   </header>
 
@@ -58,6 +60,30 @@
 
     <div class="col col-main">
       <section class="block parking pane-parking" id="parking" aria-labelledby="parking-heading">
+        <section class="account-panel" id="visitor-account" aria-labelledby="visitor-account-title" hidden>
+          <div class="account-head">
+            <h2 id="visitor-account-title">Account</h2>
+            <button type="button" class="text-button" id="visitor-account-close">Close</button>
+          </div>
+          <p class="account-for" id="visitor-account-for" hidden></p>
+          <form id="visitor-account-form">
+            <div class="account-field">
+              <label for="visitor-account-name">Username</label>
+              <input id="visitor-account-name" name="username" autocomplete="username" required minlength="3" maxlength="32">
+            </div>
+            <div class="account-field">
+              <label for="visitor-account-password">Password</label>
+              <input id="visitor-account-password" name="password" type="password" autocomplete="current-password" required minlength="10" maxlength="128">
+            </div>
+            <div class="account-actions">
+              <button class="primary" type="submit" value="login">Sign in</button>
+              <button class="secondary" type="submit" value="register">Create account</button>
+            </div>
+            <p class="fine">Passwords need at least 10 characters. This account demo stores accounts in the local simulation database only.</p>
+          </form>
+          <p id="visitor-account-status" role="status"></p>
+          <button class="secondary" type="button" id="visitor-sign-out" hidden>Sign out</button>
+        </section>
         <div class="garage-board">
           <div class="garage-name">
             <p class="garage-location">Khalifa University · Abu Dhabi</p>
@@ -87,6 +113,11 @@
             <div class="parking-detail" id="parking-detail" aria-live="polite">
               <h3 id="parking-detail-title">Pick a free space</h3>
               <p id="parking-detail-body"></p>
+              <div class="account-needed" id="account-needed" hidden>
+                <p id="account-needed-text">Sign in or create an account to book this space.</p>
+                <button type="button" class="primary" id="account-needed-open">Sign in or create account</button>
+              </div>
+              <p class="booking-error" id="booking-error" role="alert" hidden></p>
               <button type="button" class="secondary" id="parking-first" hidden></button>
 
               <div class="booking" id="booking" hidden>
@@ -353,6 +384,21 @@
 
     <section class="block activity pane-activity" id="activity" aria-labelledby="activity-heading">
       <header class="block-head"><h2 id="activity-heading">Activity</h2><span class="scope" id="activity-scope">Saved in this browser</span></header>
+      <section id="visitor-activity" hidden aria-labelledby="visitor-activity-title">
+        <h3 id="visitor-activity-title">Visitor activity</h3>
+        <p id="visitor-activity-status" role="status"></p>
+        <p class="gate-facts" id="visitor-gate-facts" hidden></p>
+        <div class="visitor-admin-actions">
+          <button class="secondary" type="button" id="visitor-activity-refresh" hidden>Refresh visitor activity</button>
+          <button class="secondary" type="button" id="visitor-pause" hidden aria-pressed="false">Pause all visitor gate access</button>
+        </div>
+        <ul id="visitor-activity-list"></ul>
+        <section class="visitor-accounts" id="visitor-accounts" hidden aria-labelledby="visitor-accounts-title">
+          <h3 id="visitor-accounts-title">Visitor accounts</h3>
+          <p class="hint">Revoke stops an account at once: sign-in, booking and gate. Its booking is cancelled.</p>
+          <ul id="visitor-accounts-list"></ul>
+        </section>
+      </section>
       <div class="empty" id="activity-empty">
         <p><strong>Nothing yet.</strong> Connections, commands and receipts appear here.</p>
       </div>

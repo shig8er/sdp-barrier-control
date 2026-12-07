@@ -717,3 +717,48 @@ button.suggestion:hover:enabled { background: var(--blue-soft); }
   .parking-detail[data-active="false"] > :not(#parking-first) { display: none; }
   #parking-first { order: -1; margin: 0; min-height: 44px; }
 }
+
+/* Visitor account (simulation preview): Account sits beside Admin; the panel opens at the top of Park. */
+.account-switch[hidden] { display: none !important; }
+body[data-view="admin"] .account-switch { display: none !important; }
+body[data-view="visitor"] .account-switch:not([hidden]) + .view-switch { margin-left: 0; }
+.account-switch[aria-expanded="true"] { background: var(--blue-soft); color: var(--blue); }
+.account-panel { margin: 0 0 18px; padding: 18px 20px; border: 1px solid #cbd4db; border-top: 4px solid #204776; border-radius: 2px; background: #fff; scroll-margin-top: 80px; }
+.account-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.account-head h2 { margin: 0; font-size: 1.2rem; font-weight: 700; }
+.account-head .text-button { margin: 0; min-height: 44px; }
+.account-for { margin: 8px 0 0; padding: 8px 12px; border-left: 3.5px solid var(--blue); background: var(--blue-soft); color: var(--blue-deep); font-weight: 650; font-size: 14px; }
+#visitor-account-form { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0 16px; }
+#visitor-account-form[hidden] { display: none; }
+#visitor-account-form label { margin-top: 12px; }
+.account-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+#visitor-account-form .fine { grid-column: 1 / -1; margin-top: 8px; font-size: 12.5px; }
+#visitor-account-status:not(:empty) { margin: 10px 0 0; color: var(--ink); font-size: 14px; font-weight: 600; }
+#visitor-sign-out { margin-top: 10px; }
+.account-needed { margin-top: 10px; padding: 10px 12px; border: 1px solid var(--blue-line); border-left: 3.5px solid var(--blue); border-radius: var(--radius); background: var(--blue-soft); }
+.account-needed p { margin: 0 0 8px; color: var(--blue-deep) !important; font-weight: 700; }
+.account-needed .primary { width: 100%; }
+@media (max-width: 1019px) {
+  body[data-account-open="true"] .parking-detail[data-active="true"] { display: none; }
+  .account-needed .primary { min-height: 44px; font-size: 13px; }
+}
+@media (max-width: 639px) {
+  .account-panel { padding: 14px 12px; margin-bottom: 12px; scroll-margin-top: 66px; }
+  #visitor-account-form { grid-template-columns: minmax(0, 1fr); }
+  .account-actions > * { flex: 1 1 140px; }
+}
+@media (max-width: 420px) {
+  .account-switch span { display: none; }
+}
+.booking-error { margin: 10px 0 0; padding: 8px 12px; border-left: 3.5px solid var(--red); background: var(--red-soft); color: var(--red) !important; font-weight: 700; }
+
+/* Admin oversight of visitor gate access */
+.gate-facts { margin: 8px 0; font-size: 14px; color: var(--ink); }
+.visitor-admin-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
+#visitor-activity-list li.outcome-unconfirmed, #visitor-activity-list li.outcome-not_sent { color: var(--red); }
+.visitor-accounts { margin-top: 20px; }
+#visitor-accounts-list { list-style: none; padding: 0; margin: 8px 0 0; }
+#visitor-accounts-list li { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--rule); font-size: 14px; }
+#visitor-accounts-list li.revoked span { text-decoration: line-through; opacity: 0.7; }
+#visitor-accounts-list li button { flex: none; }
+@media (max-width: 639px) { #visitor-accounts-list li { flex-direction: column; align-items: flex-start; } }
