@@ -747,6 +747,7 @@ body[data-view="visitor"] .account-switch:not([hidden]) + .view-switch { margin-
 
 /* Admin oversight of visitor gate access */
 .gate-facts { margin: 8px 0; font-size: 14px; color: var(--ink); }
+.relay-status { margin: 10px 0; color: var(--muted); font-size: 13px; font-weight: 600; }
 .visitor-admin-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 8px 0 12px; }
 #visitor-activity-list li.outcome-unconfirmed, #visitor-activity-list li.outcome-not_sent { color: var(--red); }
 .visitor-accounts { margin-top: 20px; }

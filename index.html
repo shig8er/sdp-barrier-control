@@ -9,8 +9,8 @@
   <title>AIoT Parking</title>
   <link rel="icon" href="./favicon.svg" type="image/svg+xml">
   <link rel="preload" href="./fonts/public-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="./styles.css?v=fd50b4037b53">
-  <script type="module" src="./app.js?v=e67fa4c1864b"></script>
+  <link rel="stylesheet" href="./styles.css?v=0c58a0b87efc">
+  <script type="module" src="./app.js?v=b6f7d3de7a01"></script>
 </head>
 <body data-mode="live" data-pane="parking" data-view="visitor">
   <svg class="sprite" aria-hidden="true" focusable="false">
@@ -96,6 +96,7 @@
             <div class="directory-grid" id="floor-filters"></div>
           </div>
         </div>
+        <p class="relay-status" id="park-relay-status" role="status" hidden></p>
         <section class="pass" id="pass" aria-labelledby="parking-gate-title" hidden>
           <div class="parking-gate-header">
             <h2 id="parking-gate-title" tabindex="-1">Gate controls</h2>
@@ -308,6 +309,7 @@
       <section class="block connection pane-connection" id="connection" aria-labelledby="connection-heading">
         <header class="block-head"><h2 id="connection-heading">Connection</h2><span class="tag" id="link-tag"><svg aria-hidden="true"><use href="#i-lock"/></svg><span id="link-tag-text">TLS encrypted</span></span></header>
 
+        <p class="relay-status" id="connection-relay-status" role="status" hidden></p>
         <dl class="facts">
           <div><dt>Broker</dt><dd id="fact-broker">Not connected</dd></div>
           <div><dt>ESP32</dt><dd id="fact-device">Unknown</dd></div>
